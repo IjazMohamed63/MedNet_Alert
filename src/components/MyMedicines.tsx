@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Plus, Pill, Clock, AlertTriangle, Edit, Trash2 } from "lucide-react";
+import { Plus, Pill, Clock, AlertTriangle, Edit, Trash2, ShoppingCart } from "lucide-react";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 interface Medicine {
   _id: string;
@@ -17,9 +18,12 @@ interface Medicine {
 }
 
 const MyMedicines: React.FC = () => {
+  const navigate = useNavigate();
   const [medicines, setMedicines] = useState<Medicine[]>([]);
   const [loading, setLoading] = useState(true);
   const [showAddForm, setShowAddForm] = useState(false);
+  const [refillMedicineId, setRefillMedicineId] = useState<string | null>(null);
+  const [refillAmount, setRefillAmount] = useState<string>("");
   const [newMedicine, setNewMedicine] = useState({
     name: "",
     dosage: "",
@@ -63,6 +67,39 @@ const MyMedicines: React.FC = () => {
     } catch (error) {
       console.error("Error adding medicine:", error);
       toast.error("Failed to add medicine");
+    }
+  };
+
+  const submitRefill = async () => {
+    if (!refillMedicineId) return;
+    
+    const amount = parseInt(refillAmount);
+    if (isNaN(amount) || amount <= 0) {
+      toast.error("Please enter a valid number greater than 0");
+      return;
+    }
+    
+    try {
+      await axios.patch(`http://localhost:5035/api/user/medicines/${refillMedicineId}/refill`, { amount });
+      toast.success(`Successfully added ${amount} units`);
+      setRefillMedicineId(null);
+      fetchMedicines();
+    } catch (error) {
+      console.error("Error refilling medicine:", error);
+      toast.error("Failed to refill medicine");
+    }
+  };
+
+  const handleDeleteMedicine = async (id: string) => {
+    if (window.confirm("Are you sure you want to delete this medicine card?")) {
+      try {
+        await axios.delete(`http://localhost:5035/api/user/medicines/${id}`);
+        toast.success("Medicine deleted successfully");
+        fetchMedicines();
+      } catch (error) {
+        console.error("Error deleting medicine:", error);
+        toast.error("Failed to delete medicine");
+      }
     }
   };
 
@@ -346,14 +383,25 @@ const MyMedicines: React.FC = () => {
                         <p className="text-gray-600">{medicine.dosage}</p>
                       </div>
                     </div>
-
-                    <span
-                      className={`px-3 py-1 rounded-full text-xs font-semibold ${getStatusColor(
-                        daysLeft
-                      )}`}
-                    >
-                      {getStatusText(daysLeft)}
-                    </span>
+                    <div className="flex gap-2">
+                      <button
+                        onClick={() => {
+                          setRefillMedicineId(medicine._id);
+                          setRefillAmount("");
+                        }}
+                        className="p-2 text-indigo-600 bg-indigo-50 rounded-full hover:bg-indigo-100 transition-colors"
+                        title="Add Refill"
+                      >
+                        <ShoppingCart className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => handleDeleteMedicine(medicine._id)}
+                        className="p-2 text-red-600 bg-red-50 rounded-full hover:bg-red-100 transition-colors"
+                        title="Delete Medicine"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
 
                   <div className="space-y-3">
@@ -364,7 +412,7 @@ const MyMedicines: React.FC = () => {
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between mb-2">
                       <span className="text-gray-600">Remaining:</span>
                       <span className="font-semibold">
                         {remaining}/{medicine.quantity}
@@ -377,20 +425,15 @@ const MyMedicines: React.FC = () => {
                         {daysLeft} days
                       </span>
                     </div>
-
-                    {/* Progress Bar */}
-                    <div className="w-full bg-gray-200 rounded-full h-2 mt-4">
-                      <div
-                        className="bg-gradient-to-r from-blue-500 to-purple-600 h-2 rounded-full transition-all duration-300"
-                        style={{
-                          width: `${(remaining / medicine.quantity) * 100}%`,
-                        }}
-                      />
-                    </div>
                   </div>
 
                   <div className="flex items-center justify-between mt-6 pt-4 border-t border-gray-100">
                     <div className="flex items-center text-gray-500 text-sm">
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-xs font-semibold mr-2 ${getStatusColor(daysLeft)}`}
+                      >
+                        {getStatusText(daysLeft)}
+                      </span>
                       <Clock className="w-4 h-4 mr-1" />
                       <span>Refill: {refillDate}</span>
                     </div>
@@ -410,6 +453,45 @@ const MyMedicines: React.FC = () => {
               </motion.div>
             );
           })}
+        </div>
+      )}
+
+      {/* Refill Modal */}
+      {refillMedicineId && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="bg-white rounded-xl shadow-xl w-full max-w-md p-6"
+          >
+            <h3 className="text-xl font-bold text-gray-800 mb-4">Refill Medicine</h3>
+            <p className="text-gray-600 mb-4">How many pills/units did you buy?</p>
+            <input
+              type="number"
+              value={refillAmount}
+              onChange={(e) => setRefillAmount(e.target.value)}
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent mb-6"
+              placeholder="e.g. 30"
+              autoFocus
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') submitRefill();
+              }}
+            />
+            <div className="flex space-x-4">
+              <button
+                onClick={() => setRefillMedicineId(null)}
+                className="flex-1 py-3 px-4 bg-gray-100 text-gray-700 rounded-lg font-semibold hover:bg-gray-200 transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={submitRefill}
+                className="flex-1 py-3 px-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-semibold hover:from-blue-600 hover:to-purple-700 transition-colors"
+              >
+                Confirm
+              </button>
+            </div>
+          </motion.div>
         </div>
       )}
     </div>

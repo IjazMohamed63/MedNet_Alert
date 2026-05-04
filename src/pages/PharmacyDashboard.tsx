@@ -1,43 +1,75 @@
-import React, { useState } from 'react';
-import { Routes, Route, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { useAuth } from '../context/AuthContext';
-import { 
-  Home, 
-  Package, 
-  QrCode, 
-  BarChart3, 
-  Settings, 
+import React, { useState } from "react";
+import { Routes, Route, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import {
+  Home,
+  Package,
+  QrCode,
+  BarChart3,
+  Settings,
   LogOut,
   Menu,
-  X
-} from 'lucide-react';
-import PharmacyMedicines from '../components/PharmacyMedicines';
-import BillGeneration from '../components/BillGeneration';
-import PharmacyDashboardHome from '../components/PharmacyDashboardHome';
+  X,
+  Brain,
+  TrendingUp,
+  ClipboardList,
+} from "lucide-react";
+import PharmacyMedicines from "../components/PharmacyMedicines";
+import BillGeneration from "../components/BillGeneration";
+import PharmacyDashboardHome from "../components/PharmacyDashboardHome";
+import PredictDemandSidebar from "../components/PredictDemandSidebar";
+import SalesAnalytics from "../components/SalesAnalytics";
+import PharmacySettings from "../components/PharmacySettings";
+import PharmacyOrders from "../components/PharmacyOrders";
+import NotificationDropdown from "../components/NotificationDropdown";
 
 const PharmacyDashboard: React.FC = () => {
   const { pharmacy, logout } = useAuth();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [predictDemandOpen, setPredictDemandOpen] = useState(false);
 
   const handleLogout = () => {
     logout();
-    navigate('/');
+    navigate("/");
   };
 
   const menuItems = [
-    { icon: Home, label: 'Dashboard', path: '/pharmacy-dashboard' },
-    { icon: Package, label: 'Medicine Inventory', path: '/pharmacy-dashboard/medicines' },
-    { icon: QrCode, label: 'Bill Generation', path: '/pharmacy-dashboard/bills' },
-    { icon: BarChart3, label: 'Analytics', path: '/pharmacy-dashboard/analytics' },
-    { icon: Settings, label: 'Settings', path: '/pharmacy-dashboard/settings' },
+    { icon: Home, label: "Dashboard", path: "/pharmacy-dashboard" },
+    {
+      icon: Package,
+      label: "Medicine Inventory",
+      path: "/pharmacy-dashboard/medicines",
+    },
+    {
+      icon: QrCode,
+      label: "Bill Generation",
+      path: "/pharmacy-dashboard/bills",
+    },
+    {
+      icon: TrendingUp,
+      label: "Sales Analytics",
+      path: "/pharmacy-dashboard/sales",
+    },
+    {
+      icon: ClipboardList,
+      label: "Incoming Orders",
+      path: "/pharmacy-dashboard/orders",
+    },
+    {
+      icon: BarChart3,
+      label: "Predict_Demand",
+      path: "/pharmacy-dashboard/analytics",
+    },
+    { icon: Settings, label: "Settings", path: "/pharmacy-dashboard/settings" },
   ];
 
   return (
     <div className="min-h-screen bg-gray-50 flex">
       {/* Sidebar */}
-      <div className={`fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg transform ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0`}>
+      <div
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg transform ${sidebarOpen ? "translate-x-0" : "-translate-x-full"} transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0`}
+      >
         <div className="flex flex-col h-full">
           {/* Header */}
           <div className="flex items-center justify-between p-6 border-b">
@@ -109,13 +141,26 @@ const PharmacyDashboard: React.FC = () => {
             >
               <Menu className="w-6 h-6" />
             </button>
-            
+
             <h1 className="text-2xl font-bold text-gray-800">
               {pharmacy?.name} Dashboard
             </h1>
-            
-            <div className="text-sm text-gray-600">
-              Pharmacy Management System
+
+            <div className="flex items-center space-x-3">
+              <button
+                onClick={() => setPredictDemandOpen(true)}
+                className="flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-purple-500 to-indigo-600 text-white rounded-lg hover:shadow-lg transition-shadow"
+                title="AI Demand Predictions"
+              >
+                <Brain className="w-5 h-5" />
+                <span className="hidden sm:inline text-sm font-semibold">
+                  Predict
+                </span>
+              </button>
+              <NotificationDropdown role="pharmacy" />
+              <div className="text-sm text-gray-600">
+                Pharmacy Management System
+              </div>
             </div>
           </div>
         </header>
@@ -126,11 +171,30 @@ const PharmacyDashboard: React.FC = () => {
             <Route path="/" element={<PharmacyDashboardHome />} />
             <Route path="/medicines" element={<PharmacyMedicines />} />
             <Route path="/bills" element={<BillGeneration />} />
-            <Route path="/analytics" element={<div className="p-8 text-center text-gray-500">Analytics feature coming soon!</div>} />
-            <Route path="/settings" element={<div className="p-8 text-center text-gray-500">Settings feature coming soon!</div>} />
+            <Route path="/sales" element={<SalesAnalytics />} />
+            <Route path="/orders" element={<PharmacyOrders />} />
+            <Route
+              path="/analytics"
+              element={
+                <div className="w-full h-[calc(100vh-120px)] bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
+                  <iframe 
+                    src="/src/pages/index.html" 
+                    className="w-full h-full border-0" 
+                    title="MedNet Alert Analytics" 
+                  />
+                </div>
+              }
+            />
+            <Route path="/settings" element={<PharmacySettings />} />
           </Routes>
         </main>
       </div>
+
+      {/* Predict Demand Sidebar */}
+      <PredictDemandSidebar
+        open={predictDemandOpen}
+        onClose={() => setPredictDemandOpen(false)}
+      />
 
       {/* Overlay for mobile */}
       {sidebarOpen && (

@@ -11,16 +11,27 @@ import {
   LogOut,
   Menu,
   X,
+  MessageCircle,
+  ShoppingCart,
+  BarChart3,
+  CalendarCheck,
 } from "lucide-react";
 import MyMedicines from "../components/MyMedicines";
 import NearbyPharmacies from "../components/NearbyPharmacies";
 import Dashboard from "../components/Dashboard";
 import NotificationSidebar from "../components/NotificationSidebar";
+import ReminderChatbot from "../components/ReminderChatbot";
+import PatientOrdering from "../components/PatientOrdering";
+import PatientSettings from "../components/PatientSettings";
+import PatientAnalytics from "../components/PatientAnalytics";
+import TodaySchedule from "../components/TodaySchedule";
+import NotificationDropdown from "../components/NotificationDropdown";
 
 const UserDashboard: React.FC = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [chatbotOpen, setChatbotOpen] = useState(false);
 
   const handleLogout = () => {
     logout();
@@ -36,9 +47,24 @@ const UserDashboard: React.FC = () => {
       path: "/user-dashboard/pharmacies",
     },
     {
+      icon: ShoppingCart,
+      label: "Order Medicines",
+      path: "/user-dashboard/order",
+    },
+    {
+      icon: CalendarCheck,
+      label: "Today's Schedule",
+      path: "/user-dashboard/today",
+    },
+    {
       icon: Bell,
       label: "Notifications",
       path: "/user-dashboard/notifications",
+    },
+    {
+      icon: BarChart3,
+      label: "Analytics",
+      path: "/user-dashboard/analytics",
     },
     { icon: Settings, label: "Settings", path: "/user-dashboard/settings" },
   ];
@@ -129,15 +155,13 @@ const UserDashboard: React.FC = () => {
 
             <div className="flex items-center space-x-4">
               <button
-                className="relative focus:outline-none"
-                onClick={() => navigate("/user-dashboard/notifications")}
-                aria-label="Notifications"
+                onClick={() => setChatbotOpen(true)}
+                className="p-2 rounded-md hover:bg-gray-100"
+                aria-label="Chat with Agent"
               >
-                <Bell className="w-6 h-6 text-gray-600 cursor-pointer hover:text-blue-600 transition-colors" />
-                <span className="absolute -top-2 -right-2 w-4 h-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">
-                  3
-                </span>
+                <MessageCircle className="w-6 h-6 text-gray-600 hover:text-blue-600 transition-colors" />
               </button>
+              <NotificationDropdown role="user" />
             </div>
           </div>
         </header>
@@ -148,6 +172,9 @@ const UserDashboard: React.FC = () => {
             <Route path="/" element={<Dashboard />} />
             <Route path="/medicines" element={<MyMedicines />} />
             <Route path="/pharmacies" element={<NearbyPharmacies />} />
+            <Route path="/order" element={<PatientOrdering />} />
+            <Route path="/today" element={<TodaySchedule />} />
+            <Route path="/analytics" element={<PatientAnalytics />} />
             <Route
               path="/notifications"
               element={
@@ -159,11 +186,7 @@ const UserDashboard: React.FC = () => {
             />
             <Route
               path="/settings"
-              element={
-                <div className="p-8 text-center text-gray-500">
-                  Settings feature coming soon!
-                </div>
-              }
+              element={<PatientSettings />}
             />
           </Routes>
         </main>
@@ -176,6 +199,12 @@ const UserDashboard: React.FC = () => {
           onClick={() => setSidebarOpen(false)}
         />
       )}
+
+      {/* Chatbot */}
+      <ReminderChatbot
+        isOpen={chatbotOpen}
+        onClose={() => setChatbotOpen(false)}
+      />
     </div>
   );
 };

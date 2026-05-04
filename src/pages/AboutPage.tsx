@@ -22,7 +22,7 @@ const creators = [
     avatar: <User className="w-10 h-10 text-green-600" />,
   },
   {
-    name: "Dharbanesh",
+    name: "Dhanavel",
     role: "Full Stack Developer",
     bio: "Passionate about building digital health solutions that make a difference.",
     linkedIn:

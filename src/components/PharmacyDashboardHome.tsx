@@ -1,7 +1,14 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Package, TrendingUp, DollarSign, Users, AlertTriangle, CheckCircle } from 'lucide-react';
-import axios from 'axios';
+import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import {
+  Package,
+  TrendingUp,
+  DollarSign,
+  Users,
+  AlertTriangle,
+  CheckCircle,
+} from "lucide-react";
+import axios from "axios";
 
 interface Medicine {
   name: string;
@@ -20,53 +27,60 @@ const PharmacyDashboardHome: React.FC = () => {
 
   const fetchMedicines = async () => {
     try {
-      const response = await axios.get('http://localhost:5035/api/pharmacy/medicines');
+      const response = await axios.get(
+        "http://localhost:5035/api/pharmacy/medicines",
+      );
       setMedicines(response.data);
     } catch (error) {
-      console.error('Error fetching medicines:', error);
+      console.error("Error fetching medicines:", error);
     } finally {
       setLoading(false);
     }
   };
 
-  const totalValue = medicines.reduce((sum, med) => sum + (med.price * med.stock), 0);
-  const lowStockCount = medicines.filter(med => med.stock <= 10 && med.stock > 0).length;
-  const outOfStockCount = medicines.filter(med => med.stock === 0).length;
-  const inStockCount = medicines.filter(med => med.stock > 10).length;
+  const totalValue = medicines.reduce(
+    (sum, med) => sum + med.price * med.stock,
+    0,
+  );
+  const lowStockCount = medicines.filter(
+    (med) => med.stock <= 10 && med.stock > 0,
+  ).length;
+  const outOfStockCount = medicines.filter((med) => med.stock === 0).length;
+  const inStockCount = medicines.filter((med) => med.stock > 10).length;
 
   const statsCards = [
     {
-      title: 'Total Medicines',
+      title: "Total Medicines",
       value: medicines.length,
       icon: Package,
-      color: 'from-blue-500 to-blue-600',
-      bgColor: 'bg-blue-100',
-      textColor: 'text-blue-600'
+      color: "from-blue-500 to-blue-600",
+      bgColor: "bg-blue-100",
+      textColor: "text-blue-600",
     },
     {
-      title: 'Inventory Value',
+      title: "Inventory Value",
       value: `₹${totalValue.toLocaleString()}`,
       icon: DollarSign,
-      color: 'from-green-500 to-green-600',
-      bgColor: 'bg-green-100',
-      textColor: 'text-green-600'
+      color: "from-green-500 to-green-600",
+      bgColor: "bg-green-100",
+      textColor: "text-green-600",
     },
     {
-      title: 'Low Stock Items',
+      title: "Low Stock Items",
       value: lowStockCount,
       icon: AlertTriangle,
-      color: 'from-yellow-500 to-yellow-600',
-      bgColor: 'bg-yellow-100',
-      textColor: 'text-yellow-600'
+      color: "from-yellow-500 to-yellow-600",
+      bgColor: "bg-yellow-100",
+      textColor: "text-yellow-600",
     },
     {
-      title: 'Out of Stock',
+      title: "Out of Stock",
       value: outOfStockCount,
       icon: AlertTriangle,
-      color: 'from-red-500 to-red-600',
-      bgColor: 'bg-red-100',
-      textColor: 'text-red-600'
-    }
+      color: "from-red-500 to-red-600",
+      bgColor: "bg-red-100",
+      textColor: "text-red-600",
+    },
   ];
 
   if (loading) {
@@ -86,7 +100,9 @@ const PharmacyDashboardHome: React.FC = () => {
         className="bg-gradient-to-r from-green-500 to-teal-600 rounded-xl p-6 text-white"
       >
         <h2 className="text-3xl font-bold mb-2">Pharmacy Dashboard</h2>
-        <p className="text-green-100">Manage your pharmacy operations efficiently</p>
+        <p className="text-green-100">
+          Manage your pharmacy operations efficiently
+        </p>
       </motion.div>
 
       {/* Stats Cards */}
@@ -101,10 +117,16 @@ const PharmacyDashboardHome: React.FC = () => {
           >
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-gray-600 text-sm font-medium">{stat.title}</p>
-                <p className="text-2xl font-bold text-gray-800 mt-1">{stat.value}</p>
+                <p className="text-gray-600 text-sm font-medium">
+                  {stat.title}
+                </p>
+                <p className="text-2xl font-bold text-gray-800 mt-1">
+                  {stat.value}
+                </p>
               </div>
-              <div className={`w-12 h-12 ${stat.bgColor} rounded-full flex items-center justify-center`}>
+              <div
+                className={`w-12 h-12 ${stat.bgColor} rounded-full flex items-center justify-center`}
+              >
                 <stat.icon className={`w-6 h-6 ${stat.textColor}`} />
               </div>
             </div>
@@ -124,8 +146,12 @@ const PharmacyDashboardHome: React.FC = () => {
             <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <Package className="w-8 h-8 text-blue-600" />
             </div>
-            <h3 className="text-lg font-bold text-gray-800 mb-2">Manage Inventory</h3>
-            <p className="text-gray-600 text-sm mb-4">Add, update, and track your medicine stock</p>
+            <h3 className="text-lg font-bold text-gray-800 mb-2">
+              Manage Inventory
+            </h3>
+            <p className="text-gray-600 text-sm mb-4">
+              Add, update, and track your medicine stock
+            </p>
             <button className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-6 py-2 rounded-lg hover:from-blue-600 hover:to-blue-700 transition-colors">
               Go to Inventory
             </button>
@@ -137,8 +163,12 @@ const PharmacyDashboardHome: React.FC = () => {
             <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <TrendingUp className="w-8 h-8 text-purple-600" />
             </div>
-            <h3 className="text-lg font-bold text-gray-800 mb-2">Generate Bills</h3>
-            <p className="text-gray-600 text-sm mb-4">Create QR-enabled bills for customers</p>
+            <h3 className="text-lg font-bold text-gray-800 mb-2">
+              Generate Bills
+            </h3>
+            <p className="text-gray-600 text-sm mb-4">
+              Create QR-enabled bills for customers
+            </p>
             <button className="bg-gradient-to-r from-purple-500 to-purple-600 text-white px-6 py-2 rounded-lg hover:from-purple-600 hover:to-purple-700 transition-colors">
               Generate Bill
             </button>
@@ -150,8 +180,12 @@ const PharmacyDashboardHome: React.FC = () => {
             <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <Users className="w-8 h-8 text-green-600" />
             </div>
-            <h3 className="text-lg font-bold text-gray-800 mb-2">Customer Service</h3>
-            <p className="text-gray-600 text-sm mb-4">Assist customers with their medicine needs</p>
+            <h3 className="text-lg font-bold text-gray-800 mb-2">
+              Customer Service
+            </h3>
+            <p className="text-gray-600 text-sm mb-4">
+              Assist customers with their medicine needs
+            </p>
             <button className="bg-gradient-to-r from-green-500 to-green-600 text-white px-6 py-2 rounded-lg hover:from-green-600 hover:to-green-700 transition-colors">
               View Orders
             </button>
@@ -172,7 +206,7 @@ const PharmacyDashboardHome: React.FC = () => {
             <h3 className="text-xl font-bold text-gray-800">Stock Alerts</h3>
           </div>
           <div className="p-6">
-            {medicines.filter(med => med.stock <= 10).length === 0 ? (
+            {medicines.filter((med) => med.stock <= 10).length === 0 ? (
               <div className="text-center py-8">
                 <CheckCircle className="w-16 h-16 text-green-400 mx-auto mb-4" />
                 <p className="text-gray-500">All medicines are well stocked!</p>
@@ -180,7 +214,7 @@ const PharmacyDashboardHome: React.FC = () => {
             ) : (
               <div className="space-y-3">
                 {medicines
-                  .filter(med => med.stock <= 10)
+                  .filter((med) => med.stock <= 10)
                   .slice(0, 5)
                   .map((medicine, index) => (
                     <div
@@ -188,14 +222,24 @@ const PharmacyDashboardHome: React.FC = () => {
                       className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
                     >
                       <div>
-                        <div className="font-semibold text-gray-800">{medicine.name}</div>
-                        <div className="text-sm text-gray-600">{medicine.category}</div>
+                        <div className="font-semibold text-gray-800">
+                          {medicine.name}
+                        </div>
+                        <div className="text-sm text-gray-600">
+                          {medicine.category}
+                        </div>
                       </div>
                       <div className="text-right">
-                        <div className={`font-semibold ${medicine.stock === 0 ? 'text-red-600' : 'text-yellow-600'}`}>
-                          {medicine.stock === 0 ? 'Out of Stock' : `${medicine.stock} left`}
+                        <div
+                          className={`font-semibold ${medicine.stock === 0 ? "text-red-600" : "text-yellow-600"}`}
+                        >
+                          {medicine.stock === 0
+                            ? "Out of Stock"
+                            : `${medicine.stock} left`}
                         </div>
-                        <div className="text-sm text-gray-500">₹{medicine.price}</div>
+                        <div className="text-sm text-gray-500">
+                          ₹{medicine.price}
+                        </div>
                       </div>
                     </div>
                   ))}
@@ -212,29 +256,44 @@ const PharmacyDashboardHome: React.FC = () => {
           className="bg-white rounded-xl shadow-lg border border-gray-100"
         >
           <div className="p-6 border-b border-gray-100">
-            <h3 className="text-xl font-bold text-gray-800">Medicine Categories</h3>
+            <h3 className="text-xl font-bold text-gray-800">
+              Medicine Categories
+            </h3>
           </div>
           <div className="p-6">
-            {Array.from(new Set(medicines.map(med => med.category))).map((category, index) => {
-              const categoryMedicines = medicines.filter(med => med.category === category);
-              const categoryValue = categoryMedicines.reduce((sum, med) => sum + (med.price * med.stock), 0);
-              
-              return (
-                <div
-                  key={index}
-                  className="flex items-center justify-between p-3 bg-gray-50 rounded-lg mb-3"
-                >
-                  <div>
-                    <div className="font-semibold text-gray-800">{category}</div>
-                    <div className="text-sm text-gray-600">{categoryMedicines.length} medicines</div>
+            {Array.from(new Set(medicines.map((med) => med.category))).map(
+              (category, index) => {
+                const categoryMedicines = medicines.filter(
+                  (med) => med.category === category,
+                );
+                const categoryValue = categoryMedicines.reduce(
+                  (sum, med) => sum + med.price * med.stock,
+                  0,
+                );
+
+                return (
+                  <div
+                    key={index}
+                    className="flex items-center justify-between p-3 bg-gray-50 rounded-lg mb-3"
+                  >
+                    <div>
+                      <div className="font-semibold text-gray-800">
+                        {category}
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        {categoryMedicines.length} medicines
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-semibold text-green-600">
+                        ₹{categoryValue.toLocaleString()}
+                      </div>
+                      <div className="text-sm text-gray-500">Total Value</div>
+                    </div>
                   </div>
-                  <div className="text-right">
-                    <div className="font-semibold text-green-600">₹{categoryValue.toLocaleString()}</div>
-                    <div className="text-sm text-gray-500">Total Value</div>
-                  </div>
-                </div>
-              );
-            })}
+                );
+              },
+            )}
           </div>
         </motion.div>
       </div>

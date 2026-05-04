@@ -1,0 +1,251 @@
+﻿Date,PharmacyID,MedicineName,Category,Manufacturer,QuantitySold,Price,Location,StockBefore,StockAfter
+2024-01-01,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,7,25,Madurai, Thiruparankundram,100,93
+2024-01-02,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,11,25,Madurai, Thiruparankundram,93,82
+2024-01-03,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,11,25,Madurai, Thiruparankundram,82,71
+2024-01-04,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,8,25,Madurai, Thiruparankundram,71,63
+2024-01-05,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,6,25,Madurai, Thiruparankundram,63,57
+2024-01-06,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,14,25,Madurai, Thiruparankundram,57,43
+2024-01-07,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,16,25,Madurai, Thiruparankundram,43,27
+2024-01-08,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,6,25,Madurai, Thiruparankundram,27,21
+2024-01-09,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,6,25,Madurai, Thiruparankundram,21,15
+2024-01-10,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,6,25,Madurai, Thiruparankundram,15,9
+2024-01-11,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,14,25,Madurai, Thiruparankundram,9,-5
+2024-01-12,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,8,25,Madurai, Thiruparankundram,-5,-13
+2024-01-13,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,6,25,Madurai, Thiruparankundram,-13,-19
+2024-01-14,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,23,25,Madurai, Thiruparankundram,-19,-42
+2024-01-15,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,17,25,Madurai, Thiruparankundram,-42,-59
+2024-01-16,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,20,25,Madurai, Thiruparankundram,-59,-79
+2024-01-17,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,18,25,Madurai, Thiruparankundram,-79,-97
+2024-01-18,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,13,25,Madurai, Thiruparankundram,-97,-110
+2024-01-19,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,24,25,Madurai, Thiruparankundram,-110,-134
+2024-01-20,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,18,25,Madurai, Thiruparankundram,-134,-152
+2024-01-21,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,24,25,Madurai, Thiruparankundram,-152,-176
+2024-01-22,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,22,25,Madurai, Thiruparankundram,-176,-198
+2024-01-23,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,18,25,Madurai, Thiruparankundram,-198,-216
+2024-01-24,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,23,25,Madurai, Thiruparankundram,-216,-239
+2024-01-25,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,21,25,Madurai, Thiruparankundram,-239,-260
+2024-01-26,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,6,25,Madurai, Thiruparankundram,-260,-266
+2024-01-27,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,7,25,Madurai, Thiruparankundram,-266,-273
+2024-01-28,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,6,25,Madurai, Thiruparankundram,-273,-279
+2024-01-29,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,19,25,Madurai, Thiruparankundram,-279,-298
+2024-01-30,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,20,25,Madurai, Thiruparankundram,-298,-318
+2024-01-31,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,22,25,Madurai, Thiruparankundram,-318,-340
+2024-02-01,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,18,25,Madurai, Thiruparankundram,-340,-358
+2024-02-02,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,17,25,Madurai, Thiruparankundram,-358,-375
+2024-02-03,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,14,25,Madurai, Thiruparankundram,-375,-389
+2024-02-04,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,10,25,Madurai, Thiruparankundram,-389,-399
+2024-02-05,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,18,25,Madurai, Thiruparankundram,-399,-417
+2024-02-06,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,13,25,Madurai, Thiruparankundram,-417,-430
+2024-02-07,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,13,25,Madurai, Thiruparankundram,-430,-443
+2024-02-08,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,15,25,Madurai, Thiruparankundram,-443,-458
+2024-02-09,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,16,25,Madurai, Thiruparankundram,-458,-474
+2024-02-10,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,12,25,Madurai, Thiruparankundram,-474,-486
+2024-02-11,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,6,25,Madurai, Thiruparankundram,-486,-492
+2024-02-12,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,14,25,Madurai, Thiruparankundram,-492,-506
+2024-02-13,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,5,25,Madurai, Thiruparankundram,-506,-511
+2024-02-14,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,16,25,Madurai, Thiruparankundram,-511,-527
+2024-02-15,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,20,25,Madurai, Thiruparankundram,-527,-547
+2024-02-16,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,8,25,Madurai, Thiruparankundram,-547,-555
+2024-02-17,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,21,25,Madurai, Thiruparankundram,-555,-576
+2024-02-18,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,10,25,Madurai, Thiruparankundram,-576,-586
+2024-02-19,BETA123456,Paracetamol 500mg,Pain Relief,ABC Pharma,24,25,Madurai, Thiruparankundram,-586,-610
+2024-01-01,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,19,30,Madurai, Thiruparankundram,80,61
+2024-01-02,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,16,30,Madurai, Thiruparankundram,61,45
+2024-01-03,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,15,30,Madurai, Thiruparankundram,45,30
+2024-01-04,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,7,30,Madurai, Thiruparankundram,30,23
+2024-01-05,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,17,30,Madurai, Thiruparankundram,23,6
+2024-01-06,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,13,30,Madurai, Thiruparankundram,6,-7
+2024-01-07,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,15,30,Madurai, Thiruparankundram,-7,-22
+2024-01-08,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,16,30,Madurai, Thiruparankundram,-22,-38
+2024-01-09,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,24,30,Madurai, Thiruparankundram,-38,-62
+2024-01-10,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,18,30,Madurai, Thiruparankundram,-62,-80
+2024-01-11,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,14,30,Madurai, Thiruparankundram,-80,-94
+2024-01-12,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,11,30,Madurai, Thiruparankundram,-94,-105
+2024-01-13,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,19,30,Madurai, Thiruparankundram,-105,-124
+2024-01-14,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,24,30,Madurai, Thiruparankundram,-124,-148
+2024-01-15,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,10,30,Madurai, Thiruparankundram,-148,-158
+2024-01-16,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,15,30,Madurai, Thiruparankundram,-158,-173
+2024-01-17,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,21,30,Madurai, Thiruparankundram,-173,-194
+2024-01-18,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,16,30,Madurai, Thiruparankundram,-194,-210
+2024-01-19,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,13,30,Madurai, Thiruparankundram,-210,-223
+2024-01-20,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,7,30,Madurai, Thiruparankundram,-223,-230
+2024-01-21,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,24,30,Madurai, Thiruparankundram,-230,-254
+2024-01-22,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,11,30,Madurai, Thiruparankundram,-254,-265
+2024-01-23,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,24,30,Madurai, Thiruparankundram,-265,-289
+2024-01-24,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,19,30,Madurai, Thiruparankundram,-289,-308
+2024-01-25,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,18,30,Madurai, Thiruparankundram,-308,-326
+2024-01-26,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,23,30,Madurai, Thiruparankundram,-326,-349
+2024-01-27,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,13,30,Madurai, Thiruparankundram,-349,-362
+2024-01-28,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,11,30,Madurai, Thiruparankundram,-362,-373
+2024-01-29,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,16,30,Madurai, Thiruparankundram,-373,-389
+2024-01-30,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,15,30,Madurai, Thiruparankundram,-389,-404
+2024-01-31,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,21,30,Madurai, Thiruparankundram,-404,-425
+2024-02-01,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,11,30,Madurai, Thiruparankundram,-425,-436
+2024-02-02,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,21,30,Madurai, Thiruparankundram,-436,-457
+2024-02-03,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,7,30,Madurai, Thiruparankundram,-457,-464
+2024-02-04,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,13,30,Madurai, Thiruparankundram,-464,-477
+2024-02-05,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,22,30,Madurai, Thiruparankundram,-477,-499
+2024-02-06,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,23,30,Madurai, Thiruparankundram,-499,-522
+2024-02-07,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,16,30,Madurai, Thiruparankundram,-522,-538
+2024-02-08,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,9,30,Madurai, Thiruparankundram,-538,-547
+2024-02-09,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,17,30,Madurai, Thiruparankundram,-547,-564
+2024-02-10,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,10,30,Madurai, Thiruparankundram,-564,-574
+2024-02-11,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,17,30,Madurai, Thiruparankundram,-574,-591
+2024-02-12,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,6,30,Madurai, Thiruparankundram,-591,-597
+2024-02-13,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,10,30,Madurai, Thiruparankundram,-597,-607
+2024-02-14,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,5,30,Madurai, Thiruparankundram,-607,-612
+2024-02-15,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,15,30,Madurai, Thiruparankundram,-612,-627
+2024-02-16,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,6,30,Madurai, Thiruparankundram,-627,-633
+2024-02-17,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,11,30,Madurai, Thiruparankundram,-633,-644
+2024-02-18,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,14,30,Madurai, Thiruparankundram,-644,-658
+2024-02-19,BETA123456,Ibuprofen 400mg,Pain Relief,Beta Labs,25,30,Madurai, Thiruparankundram,-658,-683
+2024-01-01,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,18,15,Madurai, Thiruparankundram,120,102
+2024-01-02,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,23,15,Madurai, Thiruparankundram,102,79
+2024-01-03,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,15,15,Madurai, Thiruparankundram,79,64
+2024-01-04,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,23,15,Madurai, Thiruparankundram,64,41
+2024-01-05,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,20,15,Madurai, Thiruparankundram,41,21
+2024-01-06,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,7,15,Madurai, Thiruparankundram,21,14
+2024-01-07,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,20,15,Madurai, Thiruparankundram,14,-6
+2024-01-08,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,16,15,Madurai, Thiruparankundram,-6,-22
+2024-01-09,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,19,15,Madurai, Thiruparankundram,-22,-41
+2024-01-10,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,11,15,Madurai, Thiruparankundram,-41,-52
+2024-01-11,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,17,15,Madurai, Thiruparankundram,-52,-69
+2024-01-12,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,5,15,Madurai, Thiruparankundram,-69,-74
+2024-01-13,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,24,15,Madurai, Thiruparankundram,-74,-98
+2024-01-14,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,21,15,Madurai, Thiruparankundram,-98,-119
+2024-01-15,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,15,15,Madurai, Thiruparankundram,-119,-134
+2024-01-16,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,5,15,Madurai, Thiruparankundram,-134,-139
+2024-01-17,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,15,15,Madurai, Thiruparankundram,-139,-154
+2024-01-18,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,20,15,Madurai, Thiruparankundram,-154,-174
+2024-01-19,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,22,15,Madurai, Thiruparankundram,-174,-196
+2024-01-20,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,16,15,Madurai, Thiruparankundram,-196,-212
+2024-01-21,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,9,15,Madurai, Thiruparankundram,-212,-221
+2024-01-22,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,16,15,Madurai, Thiruparankundram,-221,-237
+2024-01-23,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,5,15,Madurai, Thiruparankundram,-237,-242
+2024-01-24,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,12,15,Madurai, Thiruparankundram,-242,-254
+2024-01-25,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,11,15,Madurai, Thiruparankundram,-254,-265
+2024-01-26,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,17,15,Madurai, Thiruparankundram,-265,-282
+2024-01-27,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,13,15,Madurai, Thiruparankundram,-282,-295
+2024-01-28,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,11,15,Madurai, Thiruparankundram,-295,-306
+2024-01-29,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,11,15,Madurai, Thiruparankundram,-306,-317
+2024-01-30,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,17,15,Madurai, Thiruparankundram,-317,-334
+2024-01-31,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,13,15,Madurai, Thiruparankundram,-334,-347
+2024-02-01,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,22,15,Madurai, Thiruparankundram,-347,-369
+2024-02-02,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,5,15,Madurai, Thiruparankundram,-369,-374
+2024-02-03,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,17,15,Madurai, Thiruparankundram,-374,-391
+2024-02-04,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,22,15,Madurai, Thiruparankundram,-391,-413
+2024-02-05,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,13,15,Madurai, Thiruparankundram,-413,-426
+2024-02-06,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,11,15,Madurai, Thiruparankundram,-426,-437
+2024-02-07,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,19,15,Madurai, Thiruparankundram,-437,-456
+2024-02-08,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,16,15,Madurai, Thiruparankundram,-456,-472
+2024-02-09,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,18,15,Madurai, Thiruparankundram,-472,-490
+2024-02-10,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,12,15,Madurai, Thiruparankundram,-490,-502
+2024-02-11,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,25,15,Madurai, Thiruparankundram,-502,-527
+2024-02-12,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,7,15,Madurai, Thiruparankundram,-527,-534
+2024-02-13,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,11,15,Madurai, Thiruparankundram,-534,-545
+2024-02-14,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,19,15,Madurai, Thiruparankundram,-545,-564
+2024-02-15,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,12,15,Madurai, Thiruparankundram,-564,-576
+2024-02-16,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,17,15,Madurai, Thiruparankundram,-576,-593
+2024-02-17,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,11,15,Madurai, Thiruparankundram,-593,-604
+2024-02-18,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,24,15,Madurai, Thiruparankundram,-604,-628
+2024-02-19,BETA123456,Aspirin 300mg,Pain Relief,Gamma Med,25,15,Madurai, Thiruparankundram,-628,-653
+2024-01-01,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,9,40,Madurai, Thiruparankundram,60,51
+2024-01-02,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,21,40,Madurai, Thiruparankundram,51,30
+2024-01-03,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,8,40,Madurai, Thiruparankundram,30,22
+2024-01-04,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,12,40,Madurai, Thiruparankundram,22,10
+2024-01-05,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,14,40,Madurai, Thiruparankundram,10,-4
+2024-01-06,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,24,40,Madurai, Thiruparankundram,-4,-28
+2024-01-07,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,16,40,Madurai, Thiruparankundram,-28,-44
+2024-01-08,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,13,40,Madurai, Thiruparankundram,-44,-57
+2024-01-09,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,18,40,Madurai, Thiruparankundram,-57,-75
+2024-01-10,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,7,40,Madurai, Thiruparankundram,-75,-82
+2024-01-11,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,14,40,Madurai, Thiruparankundram,-82,-96
+2024-01-12,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,21,40,Madurai, Thiruparankundram,-96,-117
+2024-01-13,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,6,40,Madurai, Thiruparankundram,-117,-123
+2024-01-14,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,12,40,Madurai, Thiruparankundram,-123,-135
+2024-01-15,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,10,40,Madurai, Thiruparankundram,-135,-145
+2024-01-16,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,12,40,Madurai, Thiruparankundram,-145,-157
+2024-01-17,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,24,40,Madurai, Thiruparankundram,-157,-181
+2024-01-18,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,17,40,Madurai, Thiruparankundram,-181,-198
+2024-01-19,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,8,40,Madurai, Thiruparankundram,-198,-206
+2024-01-20,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,21,40,Madurai, Thiruparankundram,-206,-227
+2024-01-21,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,7,40,Madurai, Thiruparankundram,-227,-234
+2024-01-22,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,11,40,Madurai, Thiruparankundram,-234,-245
+2024-01-23,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,20,40,Madurai, Thiruparankundram,-245,-265
+2024-01-24,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,21,40,Madurai, Thiruparankundram,-265,-286
+2024-01-25,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,23,40,Madurai, Thiruparankundram,-286,-309
+2024-01-26,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,10,40,Madurai, Thiruparankundram,-309,-319
+2024-01-27,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,19,40,Madurai, Thiruparankundram,-319,-338
+2024-01-28,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,11,40,Madurai, Thiruparankundram,-338,-349
+2024-01-29,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,6,40,Madurai, Thiruparankundram,-349,-355
+2024-01-30,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,15,40,Madurai, Thiruparankundram,-355,-370
+2024-01-31,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,22,40,Madurai, Thiruparankundram,-370,-392
+2024-02-01,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,13,40,Madurai, Thiruparankundram,-392,-405
+2024-02-02,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,10,40,Madurai, Thiruparankundram,-405,-415
+2024-02-03,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,22,40,Madurai, Thiruparankundram,-415,-437
+2024-02-04,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,22,40,Madurai, Thiruparankundram,-437,-459
+2024-02-05,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,6,40,Madurai, Thiruparankundram,-459,-465
+2024-02-06,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,13,40,Madurai, Thiruparankundram,-465,-478
+2024-02-07,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,14,40,Madurai, Thiruparankundram,-478,-492
+2024-02-08,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,6,40,Madurai, Thiruparankundram,-492,-498
+2024-02-09,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,14,40,Madurai, Thiruparankundram,-498,-512
+2024-02-10,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,9,40,Madurai, Thiruparankundram,-512,-521
+2024-02-11,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,19,40,Madurai, Thiruparankundram,-521,-540
+2024-02-12,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,8,40,Madurai, Thiruparankundram,-540,-548
+2024-02-13,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,21,40,Madurai, Thiruparankundram,-548,-569
+2024-02-14,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,10,40,Madurai, Thiruparankundram,-569,-579
+2024-02-15,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,25,40,Madurai, Thiruparankundram,-579,-604
+2024-02-16,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,14,40,Madurai, Thiruparankundram,-604,-618
+2024-02-17,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,12,40,Madurai, Thiruparankundram,-618,-630
+2024-02-18,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,10,40,Madurai, Thiruparankundram,-630,-640
+2024-02-19,BETA123456,Amoxicillin 500mg,Antibiotic,Delta Health,8,40,Madurai, Thiruparankundram,-640,-648
+2024-01-01,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,23,20,Madurai, Thiruparankundram,90,67
+2024-01-02,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,24,20,Madurai, Thiruparankundram,67,43
+2024-01-03,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,19,20,Madurai, Thiruparankundram,43,24
+2024-01-04,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,19,20,Madurai, Thiruparankundram,24,5
+2024-01-05,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,9,20,Madurai, Thiruparankundram,5,-4
+2024-01-06,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,6,20,Madurai, Thiruparankundram,-4,-10
+2024-01-07,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,16,20,Madurai, Thiruparankundram,-10,-26
+2024-01-08,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,18,20,Madurai, Thiruparankundram,-26,-44
+2024-01-09,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,8,20,Madurai, Thiruparankundram,-44,-52
+2024-01-10,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,14,20,Madurai, Thiruparankundram,-52,-66
+2024-01-11,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,17,20,Madurai, Thiruparankundram,-66,-83
+2024-01-12,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,17,20,Madurai, Thiruparankundram,-83,-100
+2024-01-13,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,14,20,Madurai, Thiruparankundram,-100,-114
+2024-01-14,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,20,20,Madurai, Thiruparankundram,-114,-134
+2024-01-15,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,12,20,Madurai, Thiruparankundram,-134,-146
+2024-01-16,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,6,20,Madurai, Thiruparankundram,-146,-152
+2024-01-17,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,23,20,Madurai, Thiruparankundram,-152,-175
+2024-01-18,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,17,20,Madurai, Thiruparankundram,-175,-192
+2024-01-19,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,23,20,Madurai, Thiruparankundram,-192,-215
+2024-01-20,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,8,20,Madurai, Thiruparankundram,-215,-223
+2024-01-21,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,13,20,Madurai, Thiruparankundram,-223,-236
+2024-01-22,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,12,20,Madurai, Thiruparankundram,-236,-248
+2024-01-23,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,6,20,Madurai, Thiruparankundram,-248,-254
+2024-01-24,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,9,20,Madurai, Thiruparankundram,-254,-263
+2024-01-25,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,12,20,Madurai, Thiruparankundram,-263,-275
+2024-01-26,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,25,20,Madurai, Thiruparankundram,-275,-300
+2024-01-27,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,16,20,Madurai, Thiruparankundram,-300,-316
+2024-01-28,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,5,20,Madurai, Thiruparankundram,-316,-321
+2024-01-29,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,22,20,Madurai, Thiruparankundram,-321,-343
+2024-01-30,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,15,20,Madurai, Thiruparankundram,-343,-358
+2024-01-31,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,7,20,Madurai, Thiruparankundram,-358,-365
+2024-02-01,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,24,20,Madurai, Thiruparankundram,-365,-389
+2024-02-02,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,21,20,Madurai, Thiruparankundram,-389,-410
+2024-02-03,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,7,20,Madurai, Thiruparankundram,-410,-417
+2024-02-04,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,6,20,Madurai, Thiruparankundram,-417,-423
+2024-02-05,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,24,20,Madurai, Thiruparankundram,-423,-447
+2024-02-06,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,21,20,Madurai, Thiruparankundram,-447,-468
+2024-02-07,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,24,20,Madurai, Thiruparankundram,-468,-492
+2024-02-08,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,17,20,Madurai, Thiruparankundram,-492,-509
+2024-02-09,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,19,20,Madurai, Thiruparankundram,-509,-528
+2024-02-10,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,8,20,Madurai, Thiruparankundram,-528,-536
+2024-02-11,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,17,20,Madurai, Thiruparankundram,-536,-553
+2024-02-12,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,11,20,Madurai, Thiruparankundram,-553,-564
+2024-02-13,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,23,20,Madurai, Thiruparankundram,-564,-587
+2024-02-14,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,16,20,Madurai, Thiruparankundram,-587,-603
+2024-02-15,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,8,20,Madurai, Thiruparankundram,-603,-611
+2024-02-16,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,16,20,Madurai, Thiruparankundram,-611,-627
+2024-02-17,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,5,20,Madurai, Thiruparankundram,-627,-632
+2024-02-18,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,10,20,Madurai, Thiruparankundram,-632,-642
+2024-02-19,BETA123456,Omeprazole 20mg,Digestive,Epsilon Pharma,23,20,Madurai, Thiruparankundram,-642,-665

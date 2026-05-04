@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MedNet Alert – LSTM Demand Prediction</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">MedNet<strong>Alert</strong></span>
+      </div>
+      <p class="tagline">LSTM Deep Learning · Demand Forecasting</p>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Predict Medicine<br /><em>Demand</em> Intelligently</h1>
+        <p>
+          Upload your pharmacy sales CSV, choose a medicine, and let the LSTM
+          neural network forecast future demand — all in your browser.
+        </p>
+      </div>
+      <div class="upload-card" id="uploadCard">
+        <div class="upload-icon">📂</div>
+        <p class="upload-label">Drop your CSV here or click to browse</p>
+        <p class="upload-hint">
+          Expected columns: Date, MedicineName, QuantitySold
+        </p>
+        <input type="file" id="csvInput" accept=".csv" />
+        <button
+          class="btn-upload"
+          onclick="document.getElementById('csvInput').click()"
+        >
+          Choose File
+        </button>
+        <div id="fileName" class="file-name"></div>
+      </div>
+    </section>
+
+    <!-- CONFIG PANEL (hidden until CSV loaded) -->
+    <section class="config-panel" id="configPanel" style="display: none">
+      <h2 class="section-title">⚙️ Model Configuration</h2>
+      <div class="config-grid">
+        <div class="config-item">
+          <label>Medicine</label>
+          <select id="medicineSelect"></select>
+        </div>
+        <div class="config-item">
+          <label>Lookback Window (days)</label>
+          <input type="number" id="lookback" value="7" min="3" max="30" />
+        </div>
+        <div class="config-item">
+          <label>LSTM Epochs</label>
+          <input type="number" id="epochs" value="80" min="10" max="300" />
+        </div>
+        <div class="config-item">
+          <label>Forecast Days</label>
+          <input type="number" id="forecastDays" value="7" min="1" max="30" />
+        </div>
+        <div class="config-item">
+          <label>Train Split (%)</label>
+          <input type="number" id="trainSplit" value="80" min="50" max="90" />
+        </div>
+        <div class="config-item">
+          <label>LSTM Units (layer 1)</label>
+          <input type="number" id="lstmUnits" value="32" min="8" max="128" />
+        </div>
+      </div>
+      <button class="btn-run" id="runBtn" onclick="runLSTM()">
+        ▶ Run LSTM Prediction
+      </button>
+    </section>
+
+    <!-- PROGRESS -->
+    <section
+      class="progress-section"
+      id="progressSection"
+      style="display: none"
+    >
+      <h2 class="section-title">🧠 Training LSTM Model</h2>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <p class="progress-label" id="progressLabel">Initialising...</p>
+      <div class="step-list" id="stepList"></div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="results-section" id="resultsSection" style="display: none">
+      <h2 class="section-title" id="resultsTitle">📊 Results</h2>
+
+      <!-- Metric Cards -->
+      <div class="metrics-row">
+        <div class="metric-card">
+          <div class="metric-val" id="metMAE">—</div>
+          <div class="metric-label">MAE</div>
+          <div class="metric-desc">Mean Absolute Error</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="metRMSE">—</div>
+          <div class="metric-label">RMSE</div>
+          <div class="metric-desc">Root Mean Squared Error</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="metMAPE">—</div>
+          <div class="metric-label">MAPE</div>
+          <div class="metric-desc">Mean Abs % Error</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="metAcc">—</div>
+          <div class="metric-label">Accuracy</div>
+          <div class="metric-desc">100 – MAPE</div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="chart-wrap">
+        <h3>Actual vs Predicted (Test Set)</h3>
+        <canvas id="chartActualPred"></canvas>
+      </div>
+      <div class="chart-wrap">
+        <h3>Training Loss Over Epochs</h3>
+        <canvas id="chartLoss"></canvas>
+      </div>
+      <div class="chart-wrap">
+        <h3>Future Demand Forecast</h3>
+        <canvas id="chartForecast"></canvas>
+      </div>
+
+      <!-- Forecast Table -->
+      <div class="table-wrap">
+        <h3>Forecast Table</h3>
+        <table id="forecastTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Predicted Qty</th>
+              <th>Suggested Stock</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <!-- Download -->
+      <div class="download-row">
+        <button class="btn-dl" onclick="downloadForecastCSV()">
+          ⬇ Download Forecast CSV
+        </button>
+        <button class="btn-dl secondary" onclick="downloadReport()">
+          ⬇ Download Full Report
+        </button>
+        <button class="btn-dl secondary" onclick="resetApp()">
+          🔄 Run Again
+        </button>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section">
+      <h2 class="section-title">How It Works</h2>
+      <div class="steps-row">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <strong>Upload CSV</strong><br />Load your pharmacy sales data with
+            Date, MedicineName, QuantitySold columns.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <strong>Preprocess</strong><br />Daily aggregation → MinMax scaling
+            → sliding window sequence creation.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <strong>LSTM Training</strong><br />Two-layer LSTM trains on
+            historical sequences with dropout regularisation.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-body">
+            <strong>Forecast</strong><br />Model predicts next N days demand.
+            Download results as CSV.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>MedNet Alert · LSTM Demand Prediction · Built with TensorFlow.js</p>
+    </footer>
+
+    <script src="lstm.js"></script>
+  </body>
+</html>

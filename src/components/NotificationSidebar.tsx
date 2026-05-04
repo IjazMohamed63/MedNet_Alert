@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Bell, AlertTriangle, CheckCircle } from "lucide-react";
+import { Bell, AlertTriangle, CheckCircle, Clock } from "lucide-react";
 import axios from "axios";
 
 interface Medicine {
@@ -11,11 +11,19 @@ interface Medicine {
   startDate: string;
 }
 
+interface Reminder {
+  _id: string;
+  medicineId: string;
+  scheduledTime: string;
+  customMessage: string;
+}
+
 interface Notification {
   id: string;
-  type: "critical" | "low" | "info";
+  type: "critical" | "low" | "reminder" | "info";
   message: string;
   date: string;
+  reminderId?: string;
 }
 
 const getDynamicRemaining = (medicine: Medicine) => {
@@ -23,7 +31,7 @@ const getDynamicRemaining = (medicine: Medicine) => {
   const now = new Date();
   const start = new Date(medicine.startDate);
   const daysPassed = Math.floor(
-    (now.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)
+    (now.getTime() - start.getTime()) / (1000 * 60 * 60 * 24),
   );
   const taken = daysPassed * medicine.frequency;
   return Math.max(0, medicine.quantity - taken);
@@ -43,35 +51,47 @@ const NotificationSidebar: React.FC<{ open: boolean; onClose: () => void }> = ({
   useEffect(() => {
     const fetchNotifications = async () => {
       try {
-        const response = await axios.get(
-          "http://localhost:5035/api/user/medicines"
-        );
-        const meds: Medicine[] = response.data;
+        const [medicinesRes, remindersRes] = await Promise.all([
+          axios.get("http://localhost:5035/api/user/medicines"),
+          axios.get("http://localhost:5035/api/user/due-reminders"),
+        ]);
+        const meds: Medicine[] = medicinesRes.data;
+        const reminders: Reminder[] = remindersRes.data;
         const today = new Date().toISOString().slice(0, 10);
-        const notifs: Notification[] = meds.flatMap((med) => {
+        const notifs: Notification[] = [];
+
+        // Stock notifications
+        meds.forEach((med) => {
           const remaining = getDynamicRemaining(med);
           const daysLeft = calculateDaysRemaining(remaining, med.frequency);
           if (daysLeft <= 0) {
-            return [
-              {
-                id: med._id + "-critical",
-                type: "critical" as const,
-                message: `${med.name} is out of stock! Please refill immediately.`,
-                date: today,
-              },
-            ];
+            notifs.push({
+              id: med._id + "-critical",
+              type: "critical",
+              message: `${med.name} is out of stock! Please refill immediately.`,
+              date: today,
+            });
           } else if (daysLeft <= 3) {
-            return [
-              {
-                id: med._id + "-low",
-                type: "low" as const,
-                message: `${med.name} is running low. Only ${daysLeft} day(s) left.`,
-                date: today,
-              },
-            ];
+            notifs.push({
+              id: med._id + "-low",
+              type: "low",
+              message: `${med.name} is running low. Only ${daysLeft} day(s) left.`,
+              date: today,
+            });
           }
-          return [] as Notification[];
         });
+
+        // Reminder notifications
+        reminders.forEach((rem) => {
+          notifs.push({
+            id: rem._id + "-reminder",
+            type: "reminder",
+            message: rem.customMessage || `Time to take your medicine!`,
+            date: today,
+            reminderId: rem._id,
+          });
+        });
+
         setNotifications(notifs);
       } catch (error) {
         setNotifications([]);
@@ -80,12 +100,41 @@ const NotificationSidebar: React.FC<{ open: boolean; onClose: () => void }> = ({
     if (open) fetchNotifications();
   }, [open]);
 
+  const handleReminderAction = async (reminderId: string, action: string) => {
+    try {
+      await axios.post(
+        `http://localhost:5035/api/user/reminders/${reminderId}/action`,
+        { action },
+      );
+      // Refresh notifications
+      const remindersRes = await axios.get(
+        "http://localhost:5035/api/user/due-reminders",
+      );
+      const reminders: Reminder[] = remindersRes.data;
+      const today = new Date().toISOString().slice(0, 10);
+      const reminderNotifs = reminders.map((rem) => ({
+        id: rem._id + "-reminder",
+        type: "reminder" as const,
+        message: rem.customMessage || `Time to take your medicine!`,
+        date: today,
+        reminderId: rem._id,
+      }));
+      setNotifications((prev) =>
+        prev.filter((n) => n.type !== "reminder").concat(reminderNotifs),
+      );
+    } catch (error) {
+      console.error("Error logging action:", error);
+    }
+  };
+
   const getIcon = (type: Notification["type"]) => {
     switch (type) {
       case "critical":
         return <AlertTriangle className="text-red-500 w-5 h-5 mr-2" />;
       case "low":
         return <AlertTriangle className="text-yellow-500 w-5 h-5 mr-2" />;
+      case "reminder":
+        return <Clock className="text-blue-500 w-5 h-5 mr-2" />;
       default:
         return <CheckCircle className="text-green-500 w-5 h-5 mr-2" />;
     }
@@ -117,23 +166,55 @@ const NotificationSidebar: React.FC<{ open: boolean; onClose: () => void }> = ({
           notifications.map((notif) => (
             <div
               key={notif.id}
-              className={`flex items-start p-4 rounded-lg shadow-sm mb-2 ${
+              className={`flex flex-col p-4 rounded-lg shadow-sm mb-2 ${
                 notif.type === "critical"
                   ? "bg-red-50 dark:bg-red-900"
                   : notif.type === "low"
-                  ? "bg-yellow-50 dark:bg-yellow-900"
-                  : "bg-green-50 dark:bg-green-900"
+                    ? "bg-yellow-50 dark:bg-yellow-900"
+                    : notif.type === "reminder"
+                      ? "bg-blue-50 dark:bg-blue-900"
+                      : "bg-green-50 dark:bg-green-900"
               }`}
             >
-              {getIcon(notif.type)}
-              <div>
-                <div className="font-semibold text-gray-800 dark:text-gray-100">
-                  {notif.message}
-                </div>
-                <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  {notif.date}
+              <div className="flex items-start">
+                {getIcon(notif.type)}
+                <div className="flex-1">
+                  <div className="font-semibold text-gray-800 dark:text-gray-100">
+                    {notif.message}
+                  </div>
+                  <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    {notif.date}
+                  </div>
                 </div>
               </div>
+              {notif.type === "reminder" && notif.reminderId && (
+                <div className="flex space-x-2 mt-2">
+                  <button
+                    onClick={() =>
+                      handleReminderAction(notif.reminderId!, "taken")
+                    }
+                    className="bg-green-500 text-white px-3 py-1 rounded text-sm"
+                  >
+                    Taken
+                  </button>
+                  <button
+                    onClick={() =>
+                      handleReminderAction(notif.reminderId!, "snoozed")
+                    }
+                    className="bg-yellow-500 text-white px-3 py-1 rounded text-sm"
+                  >
+                    Snooze
+                  </button>
+                  <button
+                    onClick={() =>
+                      handleReminderAction(notif.reminderId!, "missed")
+                    }
+                    className="bg-red-500 text-white px-3 py-1 rounded text-sm"
+                  >
+                    Missed
+                  </button>
+                </div>
+              )}
             </div>
           ))
         )}

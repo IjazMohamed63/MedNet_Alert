@@ -17,6 +17,8 @@ const PharmacyMedicines: React.FC = () => {
   const [medicines, setMedicines] = useState<Medicine[]>([]);
   const [loading, setLoading] = useState(true);
   const [showAddForm, setShowAddForm] = useState(false);
+  const [addStockMedicineId, setAddStockMedicineId] = useState<string | null>(null);
+  const [addStockAmount, setAddStockAmount] = useState<string>('');
   const [newMedicine, setNewMedicine] = useState({
     name: '',
     price: 0,
@@ -52,6 +54,39 @@ const PharmacyMedicines: React.FC = () => {
     } catch (error) {
       console.error('Error adding medicine:', error);
       toast.error('Failed to add medicine');
+    }
+  };
+
+  const handleAddStock = async () => {
+    if (!addStockMedicineId) return;
+    
+    const amount = parseInt(addStockAmount);
+    if (isNaN(amount) || amount <= 0) {
+      toast.error('Please enter a valid positive number');
+      return;
+    }
+
+    try {
+      await axios.patch(`http://localhost:5035/api/pharmacy/medicines/${addStockMedicineId}/stock`, { amount });
+      toast.success(`Successfully added ${amount} stock`);
+      setAddStockMedicineId(null);
+      fetchMedicines();
+    } catch (error) {
+      console.error('Error updating stock:', error);
+      toast.error('Failed to update stock');
+    }
+  };
+
+  const handleDeleteMedicine = async (id: string) => {
+    if (window.confirm('Are you sure you want to delete this medicine from your inventory?')) {
+      try {
+        await axios.delete(`http://localhost:5035/api/pharmacy/medicines/${id}`);
+        toast.success('Medicine deleted successfully');
+        fetchMedicines();
+      } catch (error) {
+        console.error('Error deleting medicine:', error);
+        toast.error('Failed to delete medicine');
+      }
     }
   };
 
@@ -295,6 +330,7 @@ const PharmacyMedicines: React.FC = () => {
                 <th className="px-6 py-4 text-left text-sm font-semibold text-gray-600">Stock</th>
                 <th className="px-6 py-4 text-left text-sm font-semibold text-gray-600">Status</th>
                 <th className="px-6 py-4 text-left text-sm font-semibold text-gray-600">Manufacturer</th>
+                <th className="px-6 py-4 text-right text-sm font-semibold text-gray-600">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
@@ -330,6 +366,27 @@ const PharmacyMedicines: React.FC = () => {
                     <td className="px-6 py-4 text-gray-600">
                       {medicine.manufacturer}
                     </td>
+                    <td className="px-6 py-4 text-right">
+                      <div className="flex justify-end space-x-2">
+                        <button
+                          onClick={() => {
+                            setAddStockMedicineId(medicine._id || null);
+                            setAddStockAmount("");
+                          }}
+                          className="p-2 text-green-600 bg-green-50 rounded-full hover:bg-green-100 transition-colors"
+                          title="Add Stock"
+                        >
+                          <Plus className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={() => medicine._id && handleDeleteMedicine(medicine._id)}
+                          className="p-2 text-red-600 bg-red-50 rounded-full hover:bg-red-100 transition-colors"
+                          title="Delete Medicine"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </td>
                   </motion.tr>
                 );
               })}
@@ -337,6 +394,45 @@ const PharmacyMedicines: React.FC = () => {
           </table>
         </div>
       </motion.div>
+
+      {/* Add Stock Modal */}
+      {addStockMedicineId && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="bg-white rounded-xl shadow-xl w-full max-w-md p-6"
+          >
+            <h3 className="text-xl font-bold text-gray-800 mb-4">Add Stock</h3>
+            <p className="text-gray-600 mb-4">How many units are you adding to inventory?</p>
+            <input
+              type="number"
+              value={addStockAmount}
+              onChange={(e) => setAddStockAmount(e.target.value)}
+              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent mb-6"
+              placeholder="e.g. 50"
+              autoFocus
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') handleAddStock();
+              }}
+            />
+            <div className="flex space-x-4">
+              <button
+                onClick={() => setAddStockMedicineId(null)}
+                className="flex-1 py-3 px-4 bg-gray-100 text-gray-700 rounded-lg font-semibold hover:bg-gray-200 transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleAddStock}
+                className="flex-1 py-3 px-4 bg-gradient-to-r from-green-500 to-teal-600 text-white rounded-lg font-semibold hover:from-green-600 hover:to-teal-700 transition-colors"
+              >
+                Confirm
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      )}
     </div>
   );
 };
