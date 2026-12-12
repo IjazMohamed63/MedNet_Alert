@@ -103,7 +103,7 @@ const SalesAnalytics: React.FC = () => {
       if (endDate) query.append("endDate", endDate);
 
       const response = await axios.get(
-        `http://localhost:5035/api/pharmacy/sales-analytics?${query.toString()}`,
+        `/api/pharmacy/sales-analytics?${query.toString()}`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("pharmacyToken")}`,
@@ -123,7 +123,7 @@ const SalesAnalytics: React.FC = () => {
   const fetchSales = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:5035/api/pharmacy/sales",
+        "/api/pharmacy/sales",
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("pharmacyToken")}`,
@@ -139,7 +139,7 @@ const SalesAnalytics: React.FC = () => {
   const handleExport = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:5035/api/pharmacy/export-sales",
+        "/api/pharmacy/export-sales",
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("pharmacyToken")}`,

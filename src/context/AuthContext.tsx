@@ -47,7 +47,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const loginUser = async (email: string, password: string) => {
     try {
-      const response = await axios.post('http://localhost:5035/api/user/login', {
+      const response = await axios.post('/api/user/login', {
         email,
         password
       });
@@ -64,7 +64,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const loginPharmacy = async (email: string, password: string) => {
     try {
-      const response = await axios.post('http://localhost:5035/api/pharmacy/login', {
+      const response = await axios.post('/api/pharmacy/login', {
         email,
         password
       });
@@ -81,7 +81,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const registerUser = async (userData: any) => {
     try {
-      const response = await axios.post('http://localhost:5035/api/user/register', userData);
+      const response = await axios.post('/api/user/register', userData);
       
       const { token, user: newUser } = response.data;
       setUser(newUser);
@@ -95,7 +95,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const registerPharmacy = async (pharmacyData: any) => {
     try {
-      const response = await axios.post('http://localhost:5035/api/pharmacy/register', pharmacyData);
+      const response = await axios.post('/api/pharmacy/register', pharmacyData);
       
       const { token, pharmacy: newPharmacy } = response.data;
       setPharmacy(newPharmacy);

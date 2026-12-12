@@ -33,7 +33,7 @@ const PharmacyMedicines: React.FC = () => {
 
   const fetchMedicines = async () => {
     try {
-      const response = await axios.get('http://localhost:5035/api/pharmacy/medicines');
+      const response = await axios.get('/api/pharmacy/medicines');
       setMedicines(response.data);
     } catch (error) {
       console.error('Error fetching medicines:', error);
@@ -46,7 +46,7 @@ const PharmacyMedicines: React.FC = () => {
   const handleAddMedicine = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:5035/api/pharmacy/medicines', newMedicine);
+      await axios.post('/api/pharmacy/medicines', newMedicine);
       toast.success('Medicine added successfully');
       setNewMedicine({ name: '', price: 0, stock: 0, category: '', manufacturer: '' });
       setShowAddForm(false);
@@ -67,7 +67,7 @@ const PharmacyMedicines: React.FC = () => {
     }
 
     try {
-      await axios.patch(`http://localhost:5035/api/pharmacy/medicines/${addStockMedicineId}/stock`, { amount });
+      await axios.patch(`/api/pharmacy/medicines/${addStockMedicineId}/stock`, { amount });
       toast.success(`Successfully added ${amount} stock`);
       setAddStockMedicineId(null);
       fetchMedicines();
@@ -80,7 +80,7 @@ const PharmacyMedicines: React.FC = () => {
   const handleDeleteMedicine = async (id: string) => {
     if (window.confirm('Are you sure you want to delete this medicine from your inventory?')) {
       try {
-        await axios.delete(`http://localhost:5035/api/pharmacy/medicines/${id}`);
+        await axios.delete(`/api/pharmacy/medicines/${id}`);
         toast.success('Medicine deleted successfully');
         fetchMedicines();
       } catch (error) {

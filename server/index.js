@@ -11,17 +11,18 @@ import dotenv from "dotenv";
 
 dotenv.config();
 const genAI = new GoogleGenerativeAI(
-  process.env.GEMINI_API_KEY || "AIzaSyDN5zPvhJEPpY7kZ9XmQq8KlL-xY9ZzXxY",
+  process.env.GEMINI_API_KEY,
 );
 
 const app = express();
 const PORT = process.env.PORT || 5035;
-const JWT_SECRET = "smartmedtrack_secret_key_2024";
-const MONGODB_URI = "mongodb://localhost:27017/smartmedtrack";
+const JWT_SECRET = process.env.JWT_SECRET;
+const MONGODB_URI = process.env.MONGODB_URI;
 
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use(express.static("dist"));
 
 // MongoDB Connection
 mongoose
@@ -1515,6 +1516,9 @@ app.patch("/api/pharmacy/notifications/read", authenticateToken, async (req, res
     res.status(500).json({ message: "Server error", error: error.message });
   }
 });
+
+// Page refresh on any frontend route
+app.get(/^\/(?!api\/).*/, (req, res) => res.sendFile("index.html", { root: "dist" }));
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);

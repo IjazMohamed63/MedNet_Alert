@@ -52,8 +52,8 @@ const NotificationSidebar: React.FC<{ open: boolean; onClose: () => void }> = ({
     const fetchNotifications = async () => {
       try {
         const [medicinesRes, remindersRes] = await Promise.all([
-          axios.get("http://localhost:5035/api/user/medicines"),
-          axios.get("http://localhost:5035/api/user/due-reminders"),
+          axios.get("/api/user/medicines"),
+          axios.get("/api/user/due-reminders"),
         ]);
         const meds: Medicine[] = medicinesRes.data;
         const reminders: Reminder[] = remindersRes.data;
@@ -103,12 +103,12 @@ const NotificationSidebar: React.FC<{ open: boolean; onClose: () => void }> = ({
   const handleReminderAction = async (reminderId: string, action: string) => {
     try {
       await axios.post(
-        `http://localhost:5035/api/user/reminders/${reminderId}/action`,
+        `/api/user/reminders/${reminderId}/action`,
         { action },
       );
       // Refresh notifications
       const remindersRes = await axios.get(
-        "http://localhost:5035/api/user/due-reminders",
+        "/api/user/due-reminders",
       );
       const reminders: Reminder[] = remindersRes.data;
       const today = new Date().toISOString().slice(0, 10);

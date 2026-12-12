@@ -66,7 +66,7 @@ const ReminderChatbot: React.FC<{ isOpen: boolean; onClose: () => void }> = ({
       if (medicineIntent) {
         // Use Gemini to parse and add medicine
         const addRes = await axios.post(
-          "http://localhost:5035/api/user/chatbot-add-medicine",
+          "/api/user/chatbot-add-medicine",
           { message: input },
         );
         botResponse = addRes.data.message;
@@ -77,7 +77,7 @@ const ReminderChatbot: React.FC<{ isOpen: boolean; onClose: () => void }> = ({
       ) {
         // Get adherence stats
         const historyRes = await axios.get(
-          "http://localhost:5035/api/user/adherence-history",
+          "/api/user/adherence-history",
         );
         const history = historyRes.data;
         const taken = history.filter((h: any) => h.action === "taken").length;
@@ -90,7 +90,7 @@ const ReminderChatbot: React.FC<{ isOpen: boolean; onClose: () => void }> = ({
       ) {
         // Get suggestion
         const suggestionRes = await axios.get(
-          "http://localhost:5035/api/user/reminder-suggestions",
+          "/api/user/reminder-suggestions",
         );
         const { suggestedHour } = suggestionRes.data;
         botResponse = `Based on your history, I suggest setting reminders around ${suggestedHour}:00.`;
@@ -101,14 +101,14 @@ const ReminderChatbot: React.FC<{ isOpen: boolean; onClose: () => void }> = ({
       ) {
         // Use local reminder endpoint for reminders
         const reminderRes = await axios.post(
-          "http://localhost:5035/api/user/chatbot-add-reminder",
+          "/api/user/chatbot-add-reminder",
           { text: input },
         );
         botResponse = reminderRes.data.message;
       } else {
         // Default: Use Gemini for general queries
         const chatRes = await axios.post(
-          "http://localhost:5035/api/user/gemini-chat",
+          "/api/user/gemini-chat",
           { message: input },
         );
         botResponse = chatRes.data.response;

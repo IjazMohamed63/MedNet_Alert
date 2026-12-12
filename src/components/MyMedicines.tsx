@@ -39,7 +39,7 @@ const MyMedicines: React.FC = () => {
   const fetchMedicines = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:5035/api/user/medicines"
+        "/api/user/medicines"
       );
       setMedicines(response.data);
     } catch (error) {
@@ -53,7 +53,7 @@ const MyMedicines: React.FC = () => {
   const handleAddMedicine = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await axios.post("http://localhost:5035/api/user/medicines", newMedicine);
+      await axios.post("/api/user/medicines", newMedicine);
       toast.success("Medicine added successfully");
       setNewMedicine({
         name: "",
@@ -80,7 +80,7 @@ const MyMedicines: React.FC = () => {
     }
     
     try {
-      await axios.patch(`http://localhost:5035/api/user/medicines/${refillMedicineId}/refill`, { amount });
+      await axios.patch(`/api/user/medicines/${refillMedicineId}/refill`, { amount });
       toast.success(`Successfully added ${amount} units`);
       setRefillMedicineId(null);
       fetchMedicines();
@@ -93,7 +93,7 @@ const MyMedicines: React.FC = () => {
   const handleDeleteMedicine = async (id: string) => {
     if (window.confirm("Are you sure you want to delete this medicine card?")) {
       try {
-        await axios.delete(`http://localhost:5035/api/user/medicines/${id}`);
+        await axios.delete(`/api/user/medicines/${id}`);
         toast.success("Medicine deleted successfully");
         fetchMedicines();
       } catch (error) {

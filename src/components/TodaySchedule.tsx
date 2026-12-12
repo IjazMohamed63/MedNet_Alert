@@ -54,8 +54,8 @@ const TodaySchedule: React.FC = () => {
   const fetchData = async () => {
     try {
       const [medsRes, histRes] = await Promise.all([
-        axios.get('http://localhost:5035/api/user/medicines'),
-        axios.get('http://localhost:5035/api/user/adherence-history')
+        axios.get('/api/user/medicines'),
+        axios.get('/api/user/adherence-history')
       ]);
       setMedicines(medsRes.data);
       
@@ -75,7 +75,7 @@ const TodaySchedule: React.FC = () => {
 
   const handleAction = async (medicineId: string, scheduledTimeStr: string, action: 'taken' | 'missed' | 'snoozed') => {
     try {
-      await axios.post('http://localhost:5035/api/user/adherence', {
+      await axios.post('/api/user/adherence', {
         medicineId,
         action,
         scheduledTime: scheduledTimeStr

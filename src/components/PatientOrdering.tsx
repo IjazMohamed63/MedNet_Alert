@@ -49,7 +49,7 @@ const PatientOrdering: React.FC = () => {
 
   const fetchPharmacies = async () => {
     try {
-      const res = await fetch('http://localhost:5035/api/pharmacies', {
+      const res = await fetch('/api/pharmacies', {
         headers: { Authorization: `Bearer ${userToken}` }
       });
       if (res.ok) {
@@ -65,7 +65,7 @@ const PatientOrdering: React.FC = () => {
 
   const fetchOrders = async () => {
     try {
-      const res = await fetch('http://localhost:5035/api/user/orders', {
+      const res = await fetch('/api/user/orders', {
         headers: { Authorization: `Bearer ${userToken}` }
       });
       if (res.ok) {
@@ -104,7 +104,7 @@ const PatientOrdering: React.FC = () => {
         price: item.price
       }));
 
-      const res = await fetch('http://localhost:5035/api/user/order', {
+      const res = await fetch('/api/user/order', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

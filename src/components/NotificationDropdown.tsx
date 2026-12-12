@@ -48,14 +48,14 @@ const NotificationDropdown: React.FC<NotificationDropdownProps> = ({ role }) => 
       // 1. Fetch Backend Notifications
       const endpoint = role === "user" ? "/api/user/notifications" : "/api/pharmacy/notifications";
       const token = role === "user" ? userToken : pharmacyToken;
-      const res = await axios.get(`http://localhost:5035${endpoint}`, {
+      const res = await axios.get(`${endpoint}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       let allNotifs: Notification[] = res.data;
 
       // 2. If User, calculate low stock locally
       if (role === "user") {
-        const medsRes = await axios.get("http://localhost:5035/api/user/medicines", {
+        const medsRes = await axios.get("/api/user/medicines", {
           headers: { Authorization: `Bearer ${userToken}` },
         });
         const meds = medsRes.data;
@@ -104,7 +104,7 @@ const NotificationDropdown: React.FC<NotificationDropdownProps> = ({ role }) => 
     try {
       const endpoint = role === "user" ? "/api/user/notifications/read" : "/api/pharmacy/notifications/read";
       const token = role === "user" ? userToken : pharmacyToken;
-      await axios.patch(`http://localhost:5035${endpoint}`, {}, {
+      await axios.patch(`${endpoint}`, {}, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));

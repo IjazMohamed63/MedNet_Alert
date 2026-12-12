@@ -134,7 +134,7 @@ const BillGeneration: React.FC = () => {
   const fetchMedicines = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:5035/api/pharmacy/medicines"
+        "/api/pharmacy/medicines"
       );
       setMedicines(response.data);
     } catch (error) {
@@ -215,7 +215,7 @@ const BillGeneration: React.FC = () => {
     setLoading(true);
     try {
       const response = await axios.post(
-        "http://localhost:5035/api/pharmacy/generate-bill",
+        "/api/pharmacy/generate-bill",
         {
           customerInfo,
           items: billItems,
@@ -238,7 +238,7 @@ const BillGeneration: React.FC = () => {
     setLoading(true);
     try {
       // Simulate QR code scanning and payment
-      await axios.post("http://localhost:5035/api/process-payment", {
+      await axios.post("/api/process-payment", {
         billData: JSON.stringify({
           billId: generatedBill.billId,
           pharmacyName: "Demo Pharmacy", // This would come from auth context

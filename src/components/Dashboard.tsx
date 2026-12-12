@@ -36,7 +36,7 @@ const Dashboard: React.FC = () => {
   const fetchMedicines = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:5035/api/user/medicines"
+        "/api/user/medicines"
       );
       setMedicines(response.data);
     } catch (error) {

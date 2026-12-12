@@ -72,7 +72,7 @@ const NearbyPharmacies: React.FC = () => {
     setLoading(true);
     try {
       const response = await axios.post(
-        "http://localhost:5035/api/search-medicines",
+        "/api/search-medicines",
         {
           medicineName: medicineName.trim(),
           userLocation,
@@ -105,7 +105,7 @@ const NearbyPharmacies: React.FC = () => {
   const getAISuggestions = async (medicineName: string) => {
     try {
       const response = await axios.post(
-        "http://localhost:5035/api/ai-suggestions",
+        "/api/ai-suggestions",
         {
           medicineName,
         }

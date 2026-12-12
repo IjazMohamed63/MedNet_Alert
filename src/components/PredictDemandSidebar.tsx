@@ -25,7 +25,7 @@ const PredictDemandSidebar: React.FC<{
       // Placeholder for actual API call to get LSTM predictions
       // Replace with actual endpoint when backend is ready
       const response = await fetch(
-        "http://localhost:5035/api/pharmacy/predict-demand",
+        "/api/pharmacy/predict-demand",
       );
       if (!response.ok) throw new Error("Failed to fetch predictions");
       const data = await response.json();

@@ -40,8 +40,8 @@ const PatientAnalytics: React.FC = () => {
   const fetchData = async () => {
     try {
       const [historyRes, medicinesRes] = await Promise.all([
-        axios.get('http://localhost:5035/api/user/adherence-history'),
-        axios.get('http://localhost:5035/api/user/medicines')
+        axios.get('/api/user/adherence-history'),
+        axios.get('/api/user/medicines')
       ]);
       setHistory(historyRes.data);
       setMedicines(medicinesRes.data);

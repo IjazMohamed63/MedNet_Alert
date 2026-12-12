@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: mednet}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: mednet}}
+  template:
+    metadata: {labels: {app: mednet}}
+    spec:
+      containers:
+      - name: mednet
+        image: ghcr.io/ijazmohamed63/mednet-alert:latest
+        ports: [{containerPort: 5035}]
+        envFrom: [{secretRef: {name: mednet-env}}]
+        readinessProbe: {tcpSocket: {port: 5035}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: mednet}
+spec:
+  selector: {app: mednet}
+  ports: [{port: 80, targetPort: 5035}]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: {name: mednet}
+spec:
+  rules:
+  - http:
+      paths:
+      - {path: /, pathType: Prefix, backend: {service: {name: mednet, port: {number: 80}}}}

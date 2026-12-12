@@ -28,7 +28,7 @@ const PharmacyDashboardHome: React.FC = () => {
   const fetchMedicines = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:5035/api/pharmacy/medicines",
+        "/api/pharmacy/medicines",
       );
       setMedicines(response.data);
     } catch (error) {

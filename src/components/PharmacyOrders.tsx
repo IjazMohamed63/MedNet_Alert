@@ -28,7 +28,7 @@ const PharmacyOrders: React.FC = () => {
 
   const fetchOrders = async () => {
     try {
-      const res = await fetch('http://localhost:5035/api/pharmacy/orders', {
+      const res = await fetch('/api/pharmacy/orders', {
         headers: { Authorization: `Bearer ${pharmacyToken}` }
       });
       if (res.ok) {
@@ -44,7 +44,7 @@ const PharmacyOrders: React.FC = () => {
 
   const updateOrderStatus = async (orderId: string, status: string) => {
     try {
-      const res = await fetch(`http://localhost:5035/api/pharmacy/orders/${orderId}/status`, {
+      const res = await fetch(`/api/pharmacy/orders/${orderId}/status`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
